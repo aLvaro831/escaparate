@@ -2,6 +2,8 @@
 
 Web de mi proyecto de páginas para bares y peluquerías: precio cerrado, pago único y sin cuotas. La portada es un local en 3D que se abre y se recorre con el scroll.
 
+**[Ver la web de muestra](https://alvaro831.github.io/escaparate/)**
+
 ![Portada de Escaparate](capturas/inicio.png)
 
 ## Qué incluye
