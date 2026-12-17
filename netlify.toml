@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Las rutas /demo/... las resuelve React, no son ficheros
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Los ficheros de /assets cambian de nombre en cada versión: se pueden guardar para siempre.
+# Así quien repite visita casi no gasta ancho de banda.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

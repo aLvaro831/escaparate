@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/bodoni-moda/index.css";
+@import "@fontsource-variable/figtree/index.css";
+@import "@fontsource/shrikhand/400.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+@theme {
+  /* Nuestro estudio: fachada pintada, persiana y luz de dentro */
+  --color-fachada: #1c39c9;
+  --color-noche: #101c5c;
+  --color-luz: #ffe58a;
+  --color-papel: #f3f5fb;
+  --color-tinta: #0f1738;
+  --color-gris: #47507a;
+
+  /* Demo peluquería */
+  --color-crema: #f8f3e9;
+  --color-lino: #ebe2d1;
+  --color-salvia: #b9c4ac;
+  --color-salvia-osc: #465440;
+  --color-tierra: #8a5636;
+  --color-cacao: #2c241d;
+
+  /* Demo bar */
+  --color-carbon: #16110d;
+  --color-madera: #2b1d13;
+  --color-ambar: #f4a62a;
+  --color-miel: #f7e6c6;
+
+  --font-sans: "Archivo Variable", "Segoe UI", sans-serif;
+  --font-editorial: "Bodoni Moda Variable", Didot, serif;
+  --font-limpia: "Figtree Variable", "Segoe UI", sans-serif;
+  --font-taberna: Shrikhand, "Cooper Black", serif;
+  --font-carta: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-papel); color: var(--color-tinta); overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  button, select, [type="radio"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@utility rotulo { font-weight: 800; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.05; }
+@utility margen { padding-inline: clamp(1.25rem, 5vw, 5rem); }
+@utility aire { padding-block: clamp(4rem, 9vw, 7.5rem); }
+
+/* Nombres pegados a las piezas de la escena 3D */
+.etiqueta {
+  position: absolute; top: 0; left: 0; opacity: 0; white-space: nowrap;
+  font: 700 clamp(1.05rem, 1.7vw, 1.6rem)/1 var(--font-carta); color: var(--color-miel);
+}
+.etiqueta i { position: absolute; top: 0; left: 0; width: clamp(1rem, 4vw, 4.5rem); border-top: 2px solid var(--color-ambar); }
+.etiqueta span { position: absolute; top: 0; left: calc(clamp(1rem, 4vw, 4.5rem) + 0.6rem); transform: translateY(-50%); }
+.etiqueta-izq i { left: auto; right: 0; }
+.etiqueta-izq span { left: auto; right: calc(clamp(1rem, 4vw, 4.5rem) + 0.6rem); }
