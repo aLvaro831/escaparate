@@ -95,7 +95,7 @@ export default function DemoPeluqueria() {
     <div className="bg-crema font-limpia text-lg leading-relaxed text-cacao">
       <BarraDemo sector="peluqueria" />
       <main>
-        <Escena3D id="arriba" cargar={ESCENA} paradas={PARADAS} alto="h-[calc(100svh-3rem)]" barra="bg-[#efe6d6]/90" botonActivo="bg-salvia-osc text-crema" poster="/escena-peluqueria.webp" fondo="#efe6d6">
+        <Escena3D id="arriba" cargar={ESCENA} paradas={PARADAS} alto="h-[calc(100svh-3rem)]" barra="bg-[#efe6d6]/90" botonActivo="bg-salvia-osc text-crema" poster={import.meta.env.BASE_URL + "escena-peluqueria.webp"} fondo="#efe6d6">
           <header className="margen absolute inset-x-0 top-0 z-10 flex h-18 bg-[#efe6d6] items-center justify-between">
             <a href="#arriba" className="py-2 font-editorial text-3xl">Atelier</a>
             <Menu className="text-base" panel="bg-[#efe6d6]" enlaces={[["#servicios", "Servicios"], ["#trabajos", "Trabajos"], ["#salon", "El salón"], ["#cita", "Pedir cita"]]} />

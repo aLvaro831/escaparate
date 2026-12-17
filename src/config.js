@@ -2,6 +2,9 @@
 //  TODO LO QUE TIENES QUE EDITAR ESTÁ AQUÍ
 // ============================================================
 
+// Versión de muestra de GitHub Pages (npm run build:pages): no envía formularios
+export const MUESTRA = import.meta.env.MODE === "pages";
+
 export const ESTUDIO = {
   nombre: "Escaparate",
   // Con prefijo y sin espacios ni signos: "34600000000"

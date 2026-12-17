@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ESTUDIO } from "../config.js";
+import { ESTUDIO, MUESTRA } from "../config.js";
 
 export const enlaceWhatsApp = (texto) => `https://wa.me/${ESTUDIO.whatsapp}?text=${encodeURIComponent(texto)}`;
 
@@ -11,7 +11,7 @@ export default function WhatsApp({ texto, className, children }) {
   return (
     <span className="inline-grid gap-2">
       <button type="button" className={className} onClick={() => setFalta(true)}>{children}</button>
-      <span role="status">{falta && "Falta poner el número de WhatsApp en src/config.js."}</span>
+      <span role="status">{falta && (MUESTRA ? "WhatsApp está desactivado en esta muestra." : "Falta poner el número de WhatsApp en src/config.js.")}</span>
     </span>
   );
 }

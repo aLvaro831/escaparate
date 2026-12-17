@@ -1,15 +1,19 @@
 import { useEffect, useState } from "react";
 
+// Carpeta donde está publicada la web: "" en un dominio propio, "/escaparate" en GitHub Pages
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+const rutaActual = () => location.pathname.slice(BASE.length);
+
 // Enrutador mínimo: evita cargar una librería entera para cuatro páginas.
 export function ir(destino) {
-  history.pushState(null, "", destino);
+  history.pushState(null, "", BASE + destino);
   dispatchEvent(new PopStateEvent("popstate"));
 }
 
 export function useRuta() {
-  const [ruta, setRuta] = useState(location.pathname);
+  const [ruta, setRuta] = useState(rutaActual);
   useEffect(() => {
-    const cambiar = () => setRuta(location.pathname);
+    const cambiar = () => setRuta(rutaActual());
     addEventListener("popstate", cambiar);
     return () => removeEventListener("popstate", cambiar);
   }, []);
@@ -22,5 +26,5 @@ export function Enlace({ a, children, ...resto }) {
     e.preventDefault();
     ir(a);
   };
-  return <a href={a} onClick={alPulsar} {...resto}>{children}</a>;
+  return <a href={BASE + a} onClick={alPulsar} {...resto}>{children}</a>;
 }

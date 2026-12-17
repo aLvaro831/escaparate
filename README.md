@@ -22,3 +22,5 @@ npm run dev
 ```
 
 Los textos del negocio, los precios y el contacto se cambian en `src/config.js`. Aquí los datos de contacto están vacíos a propósito.
+
+Para publicar una muestra en GitHub Pages, `npm run build:pages` la prepara en `dist` para la carpeta `/escaparate/` y con el formulario desactivado.

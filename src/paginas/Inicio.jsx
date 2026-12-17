@@ -88,7 +88,7 @@ export default function Inicio() {
   return (
     <div className="text-lg leading-relaxed">
       <div className="text-white">
-        <Escena3D id="inicio" cargar={ESCENA} paradas={PARADAS} punto={{ texto: "Pulsa para abrir", a: "peluqueria" }} barra="bg-[#070b24]/85 text-white" botonActivo="bg-luz text-tinta" poster="/escena-local.webp" fondo="#070b24">
+        <Escena3D id="inicio" cargar={ESCENA} paradas={PARADAS} punto={{ texto: "Pulsa para abrir", a: "peluqueria" }} barra="bg-[#070b24]/85 text-white" botonActivo="bg-luz text-tinta" poster={import.meta.env.BASE_URL + "escena-local.webp"} fondo="#070b24">
           <header className="margen absolute inset-x-0 top-0 z-10 flex h-18 items-center justify-between">
             <a href="#inicio" className="py-2 text-xl font-black tracking-tight [font-stretch:125%]">{ESTUDIO.nombre}</a>
             <Menu className="text-base font-semibold" panel="bg-[#070b24]" enlaces={[["#demos", "Demos"], ["#tarifas", "Tarifas"], ["#preguntas", "Preguntas"], ["#contacto", "Contacto"]]} />
@@ -192,7 +192,7 @@ function TarjetaPeluqueria() {
   const [hora, setHora] = useState("11:30");
   return (
     <article className="relative isolate overflow-hidden bg-[#efe6d6] font-limpia text-cacao">
-      <img src="/escena-peluqueria.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover object-right opacity-30 md:opacity-100" />
+      <img src={import.meta.env.BASE_URL + "escena-peluqueria.webp"} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover object-right opacity-30 md:opacity-100" />
       <div className="margen flex min-h-svh flex-col justify-center py-20 md:w-1/2 md:max-w-[46rem]">
       <h3 className="font-editorial text-[clamp(4.5rem,11vw,10rem)] leading-[0.9]">Atelier</h3>
       <p className="mt-2">Peluquería y estudio capilar</p>
@@ -222,7 +222,7 @@ function TarjetaBar() {
   const [tipo, setTipo] = useState("Tapas");
   return (
     <article className="relative isolate overflow-hidden bg-[#120c08] font-carta text-2xl text-miel">
-      <img src="/tarjeta-bar.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover object-right opacity-30 md:opacity-100" />
+      <img src={import.meta.env.BASE_URL + "tarjeta-bar.webp"} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover object-right opacity-30 md:opacity-100" />
       <div className="margen flex min-h-svh flex-col justify-center py-20 md:w-1/2 md:max-w-[46rem]">
       <h3 className="font-taberna text-[clamp(4rem,9vw,8.5rem)] leading-[0.9] text-ambar">La Tasca</h3>
       <p className="mt-2">Bar y copas</p>

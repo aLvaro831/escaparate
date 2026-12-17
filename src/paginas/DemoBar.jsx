@@ -97,7 +97,7 @@ export default function DemoBar() {
     <div className="bg-carbon font-carta text-[1.375rem] leading-snug text-miel">
       <BarraDemo sector="bar" />
       <main>
-        <Escena3D id="arriba" cargar={ESCENA} paradas={PARADAS} alto="h-[calc(100svh-3rem)]" barra="bg-carbon/85" botonActivo="bg-ambar text-carbon" poster="/escena-bar.webp" fondo="#120c08">
+        <Escena3D id="arriba" cargar={ESCENA} paradas={PARADAS} alto="h-[calc(100svh-3rem)]" barra="bg-carbon/85" botonActivo="bg-ambar text-carbon" poster={import.meta.env.BASE_URL + "escena-bar.webp"} fondo="#120c08">
           <header className="margen absolute inset-x-0 top-0 z-10 flex h-18 items-center justify-between">
             <a href="#arriba" className="py-2 font-taberna text-2xl text-ambar">La Tasca</a>
             <Menu className="font-bold" panel="bg-carbon" enlaces={[["#carta", "Carta"], ["#donde", "Dónde"], ["#mesa", "Reservar"]]} />

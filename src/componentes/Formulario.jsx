@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Enlace } from "../router.jsx";
+import { MUESTRA } from "../config.js";
 import WhatsApp from "./WhatsApp.jsx";
 
 const SECTORES = { peluqueria: "Peluquería", bar: "Bar", otro: "Otro" };
@@ -18,6 +19,7 @@ export default function Formulario() {
 
   async function enviar(e) {
     e.preventDefault();
+    if (MUESTRA) return setEstado("muestra");
     const cuerpo = new URLSearchParams(new FormData(e.target));
     // El buzón de formularios solo existe cuando la web está publicada en Netlify
     if (["localhost", "127.0.0.1"].includes(location.hostname)) return setEstado("prueba");
@@ -32,6 +34,7 @@ export default function Formulario() {
 
   return (
     <form name="presupuesto" onSubmit={enviar} className="grid gap-5">
+      {MUESTRA && <p className="font-semibold">Esta es una versión de muestra: el formulario no envía nada.</p>}
       <input type="hidden" name="form-name" value="presupuesto" />
       <p hidden><label>No rellenes esto <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
       <label className="font-semibold">Nombre del negocio
@@ -62,6 +65,7 @@ export default function Formulario() {
       <p role="status" className="font-semibold">
         {estado === "enviado" && "Recibido. Te escribimos con el presupuesto."}
         {estado === "error" && "No se ha podido enviar. Escríbenos por WhatsApp y lo vemos igual."}
+        {estado === "muestra" && "Formulario correcto. Es una muestra, así que no se ha enviado nada."}
         {estado === "prueba" && "Formulario correcto. Estás en modo prueba, así que no se ha enviado: funcionará al publicar en Netlify."}
       </p>
     </form>

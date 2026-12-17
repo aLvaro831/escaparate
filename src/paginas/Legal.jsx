@@ -1,4 +1,4 @@
-import { ESTUDIO } from "../config.js";
+import { ESTUDIO, MUESTRA } from "../config.js";
 import { Enlace } from "../router.jsx";
 
 // Solo salen los datos rellenados en src/config.js. Faltan NIF y dirección: complétalos antes de vender.
@@ -10,6 +10,7 @@ export default function Legal() {
     <main className="margen aire mx-auto max-w-[52rem] text-lg leading-relaxed [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold">
       <Enlace a="/" className="inline-block py-2 font-semibold underline underline-offset-4">Volver al inicio</Enlace>
       <h1 className="rotulo mt-8 text-4xl sm:text-5xl">Aviso legal y privacidad</h1>
+      {MUESTRA && <p className="mt-6 font-semibold">Esta es una versión de muestra: no recoge ni envía datos. El texto siguiente es el de la web real.</p>}
       <h2>Quién está detrás</h2>
       {DATOS.map(([nombre, valor]) => <p key={nombre}>{nombre}: {valor}</p>)}
       <h2>Qué datos pedimos</h2>
